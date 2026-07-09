@@ -78,12 +78,12 @@ async function loginToSite(browser, siteUrl, username, password, index) {
     try { await page.screenshot({ path: spBefore, fullPage: true }); } catch {}
 
     console.log(`[${siteUrl}] Submitting login...`);
-    const navPromise = page.waitForURL(u => !u.includes('/login'), { timeout: NAV_TIMEOUT }).catch(e => {
+    const navPromise = page.waitForURL(u => !u.toString().includes('/login'), { timeout: NAV_TIMEOUT }).catch(e => {
       console.log(`[${siteUrl}] Navigation timeout: ${e.message}`);
       return null;
     });
 
-    await submitBtn.click({ timeout: 10000 });
+    await submitBtn.click({ timeout: 10000, force: true });
     await navPromise;
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(3000);
