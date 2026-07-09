@@ -1,0 +1,13 @@
+{
+  "name": "serv00-auto-login",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node scripts/login.js"
+  },
+  "dependencies": {
+    "playwright-extra": "^4.3.0",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
