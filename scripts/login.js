@@ -83,7 +83,18 @@ async function loginToSite(browser, siteUrl, username, password, index) {
       return null;
     });
 
-    await submitBtn.click({ timeout: 10000, force: true });
+    // Submit via JavaScript to bypass any overlay/visibility issues
+    try {
+      await page.evaluate(() => {
+        const form = document.querySelector('form[action="/login/"]');
+        if (form) {
+          form.submit();
+          return;
+        }
+        const btn = document.querySelector('button[type="submit"], input[type="submit"]');
+        if (btn) btn.click();
+      });
+    } catch { await submitBtn.click({ timeout: 5000, force: true }); }
     await navPromise;
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(3000);
